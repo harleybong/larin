@@ -1,0 +1,5 @@
+/target
+*.apk
+*.zip
+*.jks
+*.keystore
