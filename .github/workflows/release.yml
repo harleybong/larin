@@ -1,0 +1,44 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: android-actions/setup-android@v3
+      - name: Instalar NDK e ferramentas
+        run: |
+          sdkmanager "ndk;27.2.12479018" "platforms;android-34" "build-tools;34.0.0" "build-tools;36.0.0"
+          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - name: Testes
+        run: cargo test --lib
+      - name: Compilar Android
+        env:
+          CC_aarch64_linux_android: aarch64-linux-android26-clang
+          CXX_aarch64_linux_android: aarch64-linux-android26-clang++
+          AR_aarch64_linux_android: llvm-ar
+          CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: aarch64-linux-android26-clang
+        run: |
+          export PATH="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
+          cargo build --release --lib --target aarch64-linux-android
+      - name: Assinar com a chave de lançamento
+        env:
+          KEYSTORE_B64: ${{ secrets.LARIN_KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.LARIN_KEYSTORE_PASS }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "Segredo LARIN_KEYSTORE_B64 ausente" >&2; exit 1; fi
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/larin-release.jks"
+          export KEYSTORE="$RUNNER_TEMP/larin-release.jks"
+          bash scripts/montar-apk.sh target/aarch64-linux-android/release/liblarin.so arm64-v8a "Larin-${GITHUB_REF_NAME#v}.apk"
+          zip -j "Larin-${GITHUB_REF_NAME#v}.zip" "Larin-${GITHUB_REF_NAME#v}.apk"
+      - name: Publicar na release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" Larin-*.zip --clobber || gh release create "$GITHUB_REF_NAME" Larin-*.zip --title "Larin ${GITHUB_REF_NAME#v}" --generate-notes
