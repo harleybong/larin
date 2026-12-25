@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="home"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_home"
+        android:shortcutShortLabel="@string/shortcut_home_short"
+        android:shortcutLongLabel="@string/shortcut_home_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="larin://tab/0"
+            android:targetPackage="app.larin"
+            android:targetClass="android.app.NativeActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="lights"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_home"
+        android:shortcutShortLabel="@string/shortcut_lights_short"
+        android:shortcutLongLabel="@string/shortcut_lights_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="larin://tab/0"
+            android:targetPackage="app.larin"
+            android:targetClass="android.app.NativeActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="scenes"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_scenes"
+        android:shortcutShortLabel="@string/shortcut_scenes_short"
+        android:shortcutLongLabel="@string/shortcut_scenes_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="larin://tab/1"
+            android:targetPackage="app.larin"
+            android:targetClass="android.app.NativeActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="connect"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_connect"
+        android:shortcutShortLabel="@string/shortcut_connect_short"
+        android:shortcutLongLabel="@string/shortcut_connect_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="larin://tab/2"
+            android:targetPackage="app.larin"
+            android:targetClass="android.app.NativeActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Larin</string>
+    <string name="shortcut_home_short">Casa inteligente</string>
+    <string name="shortcut_home_long">Larin, casa inteligente y luces</string>
+    <string name="shortcut_lights_short">Luces</string>
+    <string name="shortcut_lights_long">Luces e interruptores de la casa</string>
+    <string name="shortcut_scenes_short">Escenas</string>
+    <string name="shortcut_scenes_long">Escenas de la casa inteligente</string>
+    <string name="shortcut_connect_short">Smart Life</string>
+    <string name="shortcut_connect_long">Conectar Smart Life y Tuya por QR</string>
+</resources>
